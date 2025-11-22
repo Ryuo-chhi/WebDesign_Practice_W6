@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b121b;
+        --card: #121a24;
+        --text: #e6edf3;
+        --muted: #a8b3c1;
+        --primary: #22c55e;
+        --primary-contrast: #0b121b;
+        --border: #1f2a37;
+        --focus: #93c5fd;
+        --ring: 0 0 0 2px var(--focus);
+        --radius: 12px;
+        --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto,
+          sans-serif;
+        background: radial-gradient(
+          1200px 500px at 10% 10%,
+          #0f172a 0%,
+          #0b121b 45%,
+          #0a0f17 100%
+        );
+        color: var(--text);
+      }
+
+      .container {
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 4rem 1rem;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 760px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 2rem;
+      }
+
+      .title {
+        margin: 0 0 1.5rem;
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 640px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .field {
+        margin-bottom: 1rem;
+      }
+      .field > label {
+        display: inline-block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .field .hint {
+        margin-top: 0.4rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #0f1620;
+        color: var(--text);
+        padding: 0.75rem 0.9rem;
+        border-radius: 10px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease,
+          background 0.15s ease;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #6b7280;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--focus);
+        box-shadow: var(--ring);
+        background: #0e1520;
+      }
+
+      /* Validation (HTML5) */
+      input:required:invalid,
+      input:required:user-invalid,
+      select:required:invalid {
+        border-color: #ef4444;
+      }
+      input:required:valid {
+        border-color: #22c55e20;
+      }
+
+      /* Range */
+      .range-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--primary);
+      }
+
+      /* File input minimal tweaks */
+      input[type="file"] {
+        display: block;
+        color: var(--muted);
+      }
+
+      /* Fieldset groups */
+      .fieldset {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      .fieldset > legend {
+        padding: 0 0.5rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .inline-group {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .inline-group.wrap {
+        flex-wrap: wrap;
+      }
+
+      .radio input,
+      .checkbox input {
+        accent-color: var(--primary);
+      }
+      .radio span,
+      .checkbox span {
+        margin-left: 0.35rem;
+      }
+
+      /* Actions */
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 1.5rem;
+      }
+
+      .btn {
+        --btn-bg: var(--primary);
+        --btn-fg: var(--primary-contrast);
+        border: none;
+        border-radius: 10px;
+        padding: 0.8rem 1.2rem;
+        font-weight: 600;
+        background: var(--btn-bg);
+        color: var(--btn-fg);
+        cursor: pointer;
+        transition: transform 0.06s ease, filter 0.15s ease;
+      }
+      .btn:hover {
+        filter: brightness(1.05);
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <form
+        class="card"
+        
+      >
+        <h1 class="title">Create account</h1>
+
+        <!-- Name -->
+        <div class="grid">
+          <div class="field">
+            <label for="firstName">First name </label>
+            <input
+              id="firstName"
+              name="firstName"
+              type="text"
+              placeholder="Enter your first name"
+              required
+            />
+            <p class="hint" id="firstNameHint">Your given name.</p>
+          </div>
+
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input
+              id="lastName"
+              name="lastName"
+              type="text"
+              placeholder="Enter your last name"
+            />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="field">
+          <label for="email">Email </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+          <p class="hint" id="emailHint">
+            We’ll send a confirmation to this address.
+          </p>
+        </div>
+
+        <!-- Passwords -->
+        <div class="grid">
+          <div class="field">
+            <label for="password">Password </label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Enter your password"
+              minlength="8"
+              required
+            />
+            <p class="hint">At least 8 characters.</p>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm password </label>
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Re-enter your password"
+              minlength="8"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <fieldset class="fieldset">
+          <legend>Gender</legend>
+          <div class="inline-group">
+            <label class="radio">
+              <input type="radio" name="gender" value="male" />
+              <span>Male</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="gender" value="female" />
+              <span>Female</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Hobbies -->
+        <fieldset class="fieldset">
+          <legend>Hobbies</legend>
+          <div class="inline-group wrap">
+            <label class="checkbox">
+              <input type="checkbox" name="hobbies" value="music" />
+              <span>Music</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="hobbies" value="sports" />
+              <span>Sports</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="hobbies" value="travel" />
+              <span>Travel</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="hobbies" value="movies" />
+              <span>Movies</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Income source -->
+        <div class="field">
+          <label for="incomeSource">Source of income</label>
+          <select id="incomeSource" name="incomeSource">
+            <option value="">Select one</option>
+            <option value="employed" selected>Employed</option>
+            <option value="self-employed">Self-employed</option>
+            <option value="student">Student</option>
+            <option value="unemployed">Unemployed</option>
+            <option value="retired">Retired</option>
+          </select>
+        </div>
+
+        <!-- Income slider -->
+        <div class="field">
+          <label for="income">Income</label>
+          <div class="range-row">
+            <input
+              id="income"
+              name="income"
+              type="range"
+              min="0"
+              max="200000"
+              step="1000"
+              value="20000"
+            />
+            <output for="income" id="incomeValue">20K</output>
+          </div>
+          <p class="hint">Drag to set your approximate annual income.</p>
+        </div>
+
+        <!-- Profile picture -->
+        <div class="field">
+          <label for="avatar">Upload profile picture</label>
+          <input id="avatar" name="avatar" type="file" accept="image/*" />
+        </div>
+
+        <!-- Age -->
+        <div class="field">
+          <label for="age">Age</label>
+          <input
+            id="age"
+            name="age"
+            type="number"
+            inputmode="numeric"
+            min="13"
+            max="120"
+            value="18"
+          />
+        </div>
+
+        <!-- Bio -->
+        <div class="field">
+          <label for="bio">Bio</label>
+          <textarea
+            id="bio"
+            name="bio"
+            rows="4"
+            placeholder="Tell us a bit about yourself"
+          ></textarea>
+        </div>
+
+        <!-- Submit -->
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Create</button>
+        </div>
+      </form>
+    </main>
+
+   
+  </body>
+</html>
